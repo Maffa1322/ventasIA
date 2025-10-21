@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biografía Web Completa</title>
+
+    <style>
+        /* BASE Y RESET */
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f4f7f6; /* Fondo muy claro */
+            color: #333;
+            margin: 0;
+            line-height: 1.6;
+        }
+        h1, h2, h3 {
+            color: #2c3e50; /* Azul oscuro */
+        }
+        a {
+            color: #3498db;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+
+        /* 1. ENCABEZADO (HEADER) */
+        header {
+            background-color: #34495e; /* Azul más oscuro */
+            color: white;
+            padding: 20px 40px;
+            text-align: center;
+        }
+        header h1 {
+            color: white;
+            margin: 0;
+            font-size: 2.5em;
+        }
+        
+        /* BARRA DE NAVEGACIÓN SIMPLE (dentro del header) */
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 10px;
+            display: flex;
+            justify-content: center;
+        }
+        nav li {
+            margin: 0 15px;
+        }
+        nav a {
+            color: #ecf0f1; /* Gris claro */
+            font-weight: bold;
+        }
+        nav a:hover {
+            color: #2ecc71; /* Verde brillante al pasar el ratón */
+            text-decoration: none;
+        }
+
+        /* 2. CONTENEDOR PRINCIPAL Y FLEXBOX LAYOUT */
+        .container {
+            display: flex;
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+
+        /* 3. CONTENIDO PRINCIPAL (MAIN CONTENT) */
+        main {
+            flex: 3; /* Ocupa 3/4 partes del espacio */
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* 4. BARRA LATERAL (SIDEBAR) */
+        aside {
+            flex: 1; /* Ocupa 1/4 parte del espacio */
+            background-color: #ecf0f1; /* Gris claro */
+            padding: 20px;
+            margin-left: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+        }
+        aside h3 {
+            border-bottom: 2px solid #bdc3c7;
+            padding-bottom: 5px;
+        }
+        aside ul {
+            list-style: disc;
+            padding-left: 20px;
+        }
+        
+        /* PIE DE PÁGINA (FOOTER) */
+        footer {
+            background-color: #34495e;
+            color: #ecf0f1;
+            text-align: center;
+            padding: 15px 0;
+            margin-top: 30px;
+        }
+
+        /* RESPONSIVIDAD (Media Query) */
+        @media screen and (max-width: 768px) {
+            .container {
+                flex-direction: column; /* Apila el contenido y la barra lateral */
+            }
+            aside {
+                margin-left: 0;
+                margin-top: 20px; /* Espacio entre el main y el aside */
+            }
+            header {
+                padding: 15px 20px;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Mi Biografía Profesional</h1>
+        <nav>
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#perfil">Perfil</a></li>
+                <li><a href="#habilidades">Habilidades</a></li>
+                <li><a href="https://www.facebook.com/" target="_blank">Facebook</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        
+        <main id="inicio">
+            <h2>Introducción y Trayectoria</h2>
+            <p>
+                ¡Hola! Soy un desarrollador web con pasión por la tecnología y la creación de soluciones eficientes. Me especializo en **desarrollo front-end** y busco constantemente aplicar mis habilidades para construir experiencias de usuario intuitivas y atractivas.
+            </p>
+            <p>
+                Mi viaje comenzó con la curiosidad por el HTML y el CSS, y rápidamente evolucionó hacia el manejo de JavaScript y frameworks modernos. Me considero una persona proactiva, orientada a resultados y con una gran capacidad de adaptación.
+            </p>
+            
+            <h2 id="perfil">Perfil Detallado</h2>
+            <p>
+                En mis proyectos, siempre doy prioridad a la **limpieza del código** y a asegurar la **accesibilidad web**. La optimización del rendimiento es clave en cada tarea que emprendo.
+            </p>
+
+            <h2 id="habilidades">Mis Habilidades</h2>
+            <table border="1" style="width: 100%; border-collapse: collapse; margin-top: 15px;">
+                <tr><th>Área</th><th>Nivel</th></tr>
+                <tr><td>HTML & CSS</td><td>Avanzado</td></tr>
+                <tr><td>JavaScript</td><td>Intermedio</td></tr>
+                <tr><td>Responsivo</td><td>Avanzado</td></tr>
+            </table>
+            
+        </main>
+        
+        <aside>
+            <h3>Pasatiempos</h3>
+            <ul>
+                <li>Leer (Ciencia Ficción)</li>
+                <li>Programar proyectos personales</li>
+                <li>Senderismo</li>
+            </ul>
+
+            <h3 style="margin-top: 25px;">Contacto Rápido</h3>
+            <form action="#" method="post">
+                <label for="email_aside">Email:</label><br>
+                <input type="email" id="email_aside" name="email_aside" required style="width: 90%; padding: 5px; margin-bottom: 10px;"><br>
+                <button type="submit" style="background-color: #2ecc71; color: white; padding: 8px 15px; border: none; border-radius: 4px;">Enviar Mensaje</button>
+            </form>
+            
+            <h3 style="margin-top: 25px;">Foto de Perfil</h3>
+            <img src="https://via.placeholder.com/200/3498db/FFFFFF?text=FOTO+PERFIL" alt="Foto de perfil" style="width: 100%; border-radius: 50%;">
+        </aside>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Mi Biografía Web. Todos los derechos reservados.</p>
+    </footer>
+
+</body>
+</html>

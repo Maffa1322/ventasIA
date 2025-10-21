@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Biografía con Galería Responsiva</title>
+
+    <style>
+        /* ESTILOS GLOBALES */
+        body {
+            background-color: #f0f8ff;
+            font-family: Arial, sans-serif;
+            color: #333;
+            margin: 0; 
+            padding-top: 60px; 
+        }
+        h1, h2 {
+            color: #4682b4;
+            text-align: center;
+        }
+        .contenedor-bio {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            margin: 20px auto;
+            line-height: 1.6;
+        }
+        
+        /* BARRA DE NAVEGACIÓN (Estilo base para escritorio - Horizontal) */
+        .navbar {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background-color: #333;
+            position: fixed; 
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+        .navbar li {
+            float: left;
+        }
+        .navbar li a {
+            display: block;
+            color: white;
+            text-align: center;
+            padding: 14px 16px;
+            text-decoration: none;
+        }
+        .navbar li a:hover {
+            background-color: #575757;
+            color: #ffd700;
+        }
+        .navbar li a:active {
+            background-color: #008080;
+        }
+        
+        /* ESTILOS DE LA GALERÍA (NUEVOS) */
+        .galeria-contenedor {
+            display: flex; /* Para poner las imágenes en fila */
+            justify-content: center;
+            flex-wrap: wrap; /* Permite que las imágenes bajen en pantallas pequeñas */
+            gap: 15px;
+            margin-bottom: 50px;
+        }
+        .galeria-item {
+            /* Contenedor de la imagen y enlace */
+            border: 3px solid #ccc;
+            border-radius: 5px;
+            overflow: hidden;
+            width: 150px; /* Tamaño fijo de las miniaturas */
+            height: 150px;
+        }
+        .galeria-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Asegura que la imagen cubra el área sin deformarse */
+            display: block;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        .galeria-item img:hover {
+            transform: scale(1.05); /* Pequeño zoom al pasar el ratón */
+        }
+
+        /* ESTILOS DE LA VENTANA EMERGENTE (MODAL/LIGHTBOX) */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9); /* Fondo oscuro semitransparente */
+            opacity: 0; /* Oculto por defecto */
+            pointer-events: none; /* Ignora clics cuando está oculto */
+            transition: opacity 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000; /* Siempre encima de todo */
+        }
+        /* Muestra el modal cuando el URL coincide con el ID */
+        .modal:target { 
+            opacity: 1;
+            pointer-events: auto; /* Permite clics cuando está visible */
+        }
+        .modal img {
+            max-width: 90%;
+            max-height: 90%;
+            border: 5px solid white;
+            border-radius: 8px;
+        }
+        .cerrar {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: #fff;
+            font-size: 40px;
+            font-weight: bold;
+            text-decoration: none;
+            line-height: 0.8;
+        }
+        .cerrar:hover {
+            color: #ccc;
+        }
+
+
+        /* DISEÑO RESPONSIVO (Mantenido del ejercicio anterior) */
+        @media screen and (max-width: 600px) {
+            .navbar li {
+                float: none;
+                border-bottom: 1px solid #575757;
+            }
+            .navbar li a {
+                padding: 10px;
+                text-align: left;
+            }
+            .contenedor-bio {
+                margin: 10px;
+                padding: 20px;
+            }
+            /* En móvil, la galería mantiene la disposición flexible, pero los ítems serán más pequeños si es necesario */
+        }
+    </style>
+</head>
+<body>
+
+    <ul class="navbar">
+        <li><a href="#biografia">Biografía</a></li>
+        <li><a href="#galeria">Galería</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+        <li class="red-social"><a href="https://www.facebook.com/" target="_blank">Facebook 📘</a></li>
+    </ul>
+
+    <div class="contenedor-bio" id="biografia">
+        <h1>Mi Breve Biografía</h1>
+        <p>¡Hola! Soy un entusiasta de la tecnología y la programación...</p>
+        <p>Creo firmemente en el poder de la educación continua y el potencial de la tecnología para resolver problemas complejos.</p>
+    </div>
+    
+    <h2 id="galeria" style="padding-top: 60px;">📸 Galería de Pasatiempos</h2>
+    
+    <div class="galeria-contenedor">
+        
+        <div class="galeria-item">
+            <a href="#modal1">
+                <img src="https://via.placeholder.com/300/4682b4/FFFFFF?text=LECTURA" alt="Pasatiempo: Leer libros de ficción">
+            </a>
+        </div>
+
+        <div class="galeria-item">
+            <a href="#modal2">
+                <img src="https://via.placeholder.com/300/333333/FFFFFF?text=CODIFICAR" alt="Pasatiempo: Programar proyectos personales">
+            </a>
+        </div>
+
+        <div class="galeria-item">
+            <a href="#modal3">
+                <img src="https://umamexico.com/wp-content/uploads/2022/07/Caminatas-senderismo-4.jpg" alt="Pasatiempo: Explorar y hacer senderismo">
+            </a>
+        </div>
+        
+    </div>
+    <div class="contenedor-bio" id="contacto">
+        <h2>Sección de Contacto</h2>
+        <p>Aquí podrías incluir tu formulario de contacto.</p>
+    </div>
+
+    <div id="modal1" class="modal">
+        <a href="#galeria" class="cerrar">&times;</a> <img src="https://via.placeholder.com/800/4682b4/FFFFFF?text=LECTURA+(GRANDE)" alt="Pasatiempo: Leer libros de ficción">
+    </div>
+
+    <div id="modal2" class="modal">
+        <a href="#galeria" class="cerrar">&times;</a>
+        <img src="https://via.placeholder.com/800/333333/FFFFFF?text=CODIFICAR+(GRANDE)" alt="Pasatiempo: Programar proyectos personales">
+    </div>
+
+    <div id="modal3" class="modal">
+        <a href="#galeria" class="cerrar">&times;</a>
+        <img src=https://umamexico.com/wp-content/uploads/2022/07/Caminatas-senderismo-4.jpg" alt="Pasatiempo: Explorar y hacer senderismo">
+    </div>
+    
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Biografía Responsiva</title>
+
+    <style>
+        /* ESTILOS GLOBALES Y ESCRITORIO (BASE) */
+        body {
+            background-color: #f0f8ff;
+            font-family: Arial, sans-serif;
+            color: #333;
+            margin: 0; 
+            padding-top: 60px; /* Espacio para la barra de navegación fija */
+        }
+        h1 {
+            color: #4682b4;
+            font-size: 36px;
+            text-align: center;
+            border-bottom: 2px solid #4682b4;
+            padding-bottom: 10px;
+        }
+        .contenedor-bio {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            margin: 20px auto;
+            line-height: 1.6;
+        }
+        
+        /* BARRA DE NAVEGACIÓN (Estilo base para escritorio - Horizontal) */
+        .navbar {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background-color: #333;
+            position: fixed; 
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+        .navbar li {
+            float: left; /* Horizontal en escritorio */
+        }
+        .navbar li a {
+            display: block;
+            color: white;
+            text-align: center;
+            padding: 14px 16px;
+            text-decoration: none;
+            transition: background-color 0.3s ease;
+        }
+        .navbar li a:hover {
+            background-color: #575757;
+            color: #ffd700;
+        }
+        .navbar li a:active {
+            background-color: #008080;
+        }
+        .navbar .red-social a {
+            background-color: #4682b4;
+        }
+        .navbar .red-social a:hover {
+            background-color: #007bff;
+        }
+        .seccion-interna {
+            padding-top: 50px;
+            margin-top: -50px;
+        }
+
+        /* DISEÑO RESPONSIVO: MEDIA QUERY PARA PANTALLAS PEQUEÑAS */
+        /* Aplicar estos estilos cuando el ancho de la ventana sea 600px o menos */
+        @media screen and (max-width: 600px) {
+            
+            /* Cambia la navegación de horizontal a vertical */
+            .navbar li {
+                float: none; /* Desactiva la flotación, haciendo que los elementos ocupen todo el ancho */
+                border-bottom: 1px solid #575757; /* Línea divisoria entre elementos */
+            }
+
+            .navbar li a {
+                padding: 10px; /* Reduce el relleno */
+                text-align: left; /* Alinea el texto a la izquierda en lugar de centrarlo */
+            }
+
+            /* Estilos específicos para contenido */
+            .contenedor-bio {
+                margin: 10px; /* Reduce el margen en móvil */
+                padding: 20px; /* Reduce el relleno */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <ul class="navbar">
+        <li><a href="#biografia">Mi Biografía</a></li>
+        <li><a href="#proyectos">Proyectos</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+        <li class="red-social"><a href="https://www.facebook.com/" target="_blank">Facebook 📘</a></li>
+        <li class="red-social"><a href="https://www.instagram.com/" target="_blank">Instagram 📸</a></li>
+    </ul>
+
+    <div class="contenedor-bio seccion-interna" id="biografia">
+        <h1>Mi Breve Biografía</h1>
+        <p>¡Hola! Soy un entusiasta de la tecnología y la programación. Mi camino en el mundo digital comenzó hace algunos años, impulsado por una curiosidad insaciable sobre cómo funcionan las cosas y cómo se pueden construir nuevas herramientas.</p>
+        <p>En mis tiempos libres, disfruto explorando los conceptos de la inteligencia artificial y el desarrollo web. Siempre estoy buscando aprender un nuevo lenguaje de programación o una nueva herramienta que me permita llevar mis ideas a la realidad.</p>
+    </div>
+
+    <div class="contenedor-bio seccion-interna" id="proyectos">
+        <h2>Sección de Proyectos</h2>
+        <p>Esta sección aparecerá bien bajo la barra de navegación tanto en móvil como en escritorio.</p>
+    </div>
+
+    <div class="contenedor-bio seccion-interna" id="contacto">
+        <h2>Sección de Contacto</h2>
+        <p>El diseño se adapta automáticamente al ancho de tu dispositivo.</p>
+    </div>
+
+</body>
+</html>

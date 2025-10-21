@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Biografía y Navegación</title>
+
+    <style>
+        /* ESTILOS GLOBALES (Mantenidos del ejercicio anterior) */
+        body {
+            background-color: #f0f8ff;
+            font-family: Arial, sans-serif;
+            color: #333;
+            margin: 0; /* Reinicia el margen del body para que la barra ocupe todo el ancho */
+            padding-top: 60px; /* Espacio para la barra de navegación fija */
+        }
+        h1 {
+            color: #4682b4;
+            font-size: 36px;
+            text-align: center;
+            border-bottom: 2px solid #4682b4;
+            padding-bottom: 10px;
+        }
+        .contenedor-bio {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            margin: 20px auto;
+            line-height: 1.6;
+        }
+
+        /* DISEÑO DE NAVEGACIÓN (NUEVOS ESTILOS) */
+        .navbar {
+            list-style-type: none; /* Quita las viñetas */
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background-color: #333; /* Fondo oscuro de la barra */
+            position: fixed; /* Barra de navegación fija en la parte superior */
+            top: 0;
+            width: 100%;
+            z-index: 1000; /* Asegura que esté por encima de otros elementos */
+        }
+
+        .navbar li {
+            float: left; /* Coloca los elementos uno al lado del otro (horizontal) */
+        }
+
+        .navbar li a {
+            display: block;
+            color: white;
+            text-align: center;
+            padding: 14px 16px;
+            text-decoration: none;
+            transition: background-color 0.3s ease; /* Transición suave para el color */
+        }
+
+        /* Estilizar los enlaces de navegación para que cambien de color */
+        .navbar li a:hover {
+            background-color: #575757; /* Color al pasar el ratón (hover) */
+            color: #ffd700; /* Color del texto al pasar el ratón */
+        }
+        
+        .navbar li a:active {
+            background-color: #008080; /* Color al hacer clic (active) */
+        }
+        
+        /* Estilos específicos para enlaces externos (redes sociales) */
+        .navbar .red-social a {
+            background-color: #4682b4; /* Color distinto para destacar */
+        }
+
+        .navbar .red-social a:hover {
+            background-color: #007bff; /* Color distinto al pasar el ratón */
+        }
+        
+        /* Estilos para las secciones internas */
+        .seccion-interna {
+            padding-top: 50px; /* Añade relleno para que el contenido no se oculte bajo la barra fija */
+            margin-top: -50px; /* Compensa el padding-top para el anclaje */
+        }
+
+    </style>
+</head>
+<body>
+
+    <ul class="navbar">
+        <li><a href="#biografia">Mi Biografía</a></li>
+        <li><a href="#proyectos">Proyectos</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+        
+        <li class="red-social"><a href="https://www.facebook.com/" target="_blank">Facebook 📘</a></li>
+        <li class="red-social"><a href="https://www.instagram.com/" target="_blank">Instagram 📸</a></li>
+    </ul>
+
+    <div class="contenedor-bio seccion-interna" id="biografia">
+        <h1>Mi Breve Biografía</h1>
+        <p>¡Hola! Soy un entusiasta de la tecnología y la programación. Mi camino en el mundo digital comenzó hace algunos años, impulsado por una curiosidad insaciable sobre cómo funcionan las cosas y cómo se pueden construir nuevas herramientas.</p>
+        <p>En mis tiempos libres, disfruto explorando los conceptos de la inteligencia artificial y el desarrollo web. Siempre estoy buscando aprender un nuevo lenguaje de programación o una nueva herramienta que me permita llevar mis ideas a la realidad.</p>
+        <p>Creo firmemente en el poder de la educación continua y el potencial de la tecnología para resolver problemas complejos.</p>
+    </div>
+
+    <div class="contenedor-bio seccion-interna" id="proyectos">
+        <h2>Sección de Proyectos</h2>
+        <p>Aquí es donde listarías tus trabajos y proyectos personales.</p>
+    </div>
+
+    <div class="contenedor-bio seccion-interna" id="contacto">
+        <h2>Sección de Contacto</h2>
+        <p>Aquí es donde podrías incluir tu formulario de contacto.</p>
+    </div>
+
+</body>
+</html>
